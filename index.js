@@ -1,34 +1,34 @@
 
-const btnAdicionar = document.querySelector('#btnAdicionar');
+const btnAdd = document.querySelector('#btnAdicionar');
 const inputTarefa = document.querySelector('#inputTarefa');
 const listaUl = document.querySelector('#listaTarefas');
-const feedbackMensagem = document.querySelector('#feedback');
 
-btnAdicionar.addEventListener('click', () => {
-    
-    const tarefaTexto = inputTarefa.value.trim();
+btnAdd.addEventListener('click', () => {
+    const texto = inputTarefa.value.trim();
 
-    if (tarefaTexto === "") {
-        feedbackMensagem.innerHTML = '<span class="text-danger fw-bold">Erro: Tarefa vazia!</span>';
-        inputTarefa.classList.add('is-invalid'); 
-        return; 
+    if (texto !== "") {
+        const novaLi = document.createElement('li');
+        novaLi.className = "list-group-item d-flex justify-content-between align-items-center animate__animated animate__fadeIn";
+        
+        const spanTexto = document.createElement('span');
+        spanTexto.innerText = texto;
+
+        const btnRemover = document.createElement('button');
+        btnRemover.innerText = "Remover";
+        
+        btnRemover.className = "btn btn-danger btn-sm";
+        btnRemover.onclick = function() {
+            novaLi.remove(); 
+            console.log(`Tarefa "${texto}" removida.`);
+        };
+
+        novaLi.appendChild(spanTexto);
+        novaLi.appendChild(btnRemover);
+
+        listaUl.appendChild(novaLi);
+        inputTarefa.value = "";
+        inputTarefa.focus();
+    } else {
+        alert("Digite algo, senão não tem o que remover, né? kkk");
     }
-
-    const novaLi = document.createElement('li');
-    
-    novaLi.className = "list-group-item d-flex justify-content-between align-items-center animate__animated animate__fadeIn";
-    
-    novaLi.innerText = tarefaTexto;
-
-    listaUl.appendChild(novaLi);
-
-    inputTarefa.value = "";
-    inputTarefa.classList.remove('is-invalid');
-    inputTarefa.focus();
-
-    feedbackMensagem.innerHTML = `<span class="text-success fw-bold">Sucesso: "${tarefaTexto}" adicionada!</span>`;
-    
-    setTimeout(() => {
-        feedbackMensagem.innerHTML = "";
-    }, 3000);
 });
