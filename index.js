@@ -1,12 +1,33 @@
 
-const btn = document.getElementById('btnAlterar');
-const displayTexto = document.getElementById('textoPrincipal');
+let contador = 0;
 
-btn.addEventListener('click', () => {
+const displayValor = document.getElementById('valor');
+const btnMais = document.getElementById('btnMais');
+const btnMenos = document.getElementById('btnMenos');
+const btnReset = document.getElementById('btnReset');
 
-    displayTexto.innerText = "Texto alterado com JavaScript!";
-    
-    displayTexto.style.color = "#005eb8"; 
-    
-    console.log("LOG: O texto foi alterado com sucesso via DOM.");
+const atualizarCor = () => {
+    if (contador > 0) displayValor.style.color = "#28a745";
+    else if (contador < 0) displayValor.style.color = "#dc3545";
+    else displayValor.style.color = "#005eb8";
+};
+
+
+btnMais.addEventListener('click', () => {
+    contador++;
+    displayValor.innerText = contador;
+    atualizarCor();
+});
+
+btnMenos.addEventListener('click', () => {
+    contador--;
+    displayValor.innerText = contador;
+    atualizarCor();
+});
+
+btnReset.addEventListener('click', () => {
+    contador = 0;
+    displayValor.innerText = contador;
+    atualizarCor();
+    console.log("Contador resetado.");
 });
