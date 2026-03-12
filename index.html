@@ -3,25 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Atividade SENAI - Manipulação de DOM</title>
+    <title>Atividade 2 - Manipulação de Texto</title>
     <style>
-        body { font-family: Arial, sans-serif; padding: 20px; background-color: #f4f4f4; }
-        .card { background: white; padding: 20px; border-radius: 8px; max-width: 400px; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
-        input { padding: 8px; width: 70%; border: 1px solid #ccc; border-radius: 4px; }
-        button { padding: 8px 15px; cursor: pointer; background-color: #005eb8; color: white; border: none; border-radius: 4px; }
-        button:hover { background-color: #004a91; }
-        #mensagemExibida { margin-top: 15px; color: #333; font-weight: bold; }
+        /* Estilo básico pra não entregar de qualquer jeito */
+        body { font-family: 'Segoe UI', sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; background-color: #e9ecef; }
+        .container { text-align: center; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        
+        #textoPrincipal { color: #333; margin-bottom: 20px; font-size: 1.2rem; }
+        
+        .btn-senai { background-color: #ed1c24; /* Vermelho padrão SENAI */ color: white; border: none; padding: 12px 24px; border-radius: 5px; cursor: pointer; font-weight: bold; transition: 0.2s; }
+        .btn-senai:hover { background-color: #b31217; }
     </style>
 </head>
 <body>
 
-    <div class="card">
-        <h3>Cadastro de Usuário</h3>
-        <input type="text" id="inputNome" placeholder="Digite seu nome...">
+    <div class="container">
+        <p id="textoPrincipal">Clique no botão para mudar este texto.</p>
         
-        <button id="btnEnviar">Exibir</button>
-
-        <p id="mensagemExibida"></p>
+        <button id="btnAlterar" class="btn-senai">Mudar Texto</button>
     </div>
 
     <script src="index.js"></script>

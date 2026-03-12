@@ -1,16 +1,12 @@
 
-const btn = document.getElementById('btnEnviar');
-const input = document.getElementById('inputNome');
-const output = document.getElementById('mensagemExibida');
+const btn = document.getElementById('btnAlterar');
+const displayTexto = document.getElementById('textoPrincipal');
 
 btn.addEventListener('click', () => {
-    const nomeDigitado = input.value;
-    output.style.color = "#333";
 
-    if (nomeDigitado.trim() !== "") {
-        output.innerText = `Seja bem-vindo, ${nomeDigitado}!`;
-    } else {
-        output.innerText = "Erro: Digite um nome válido.";
-        output.style.color = "red";
-    }
+    displayTexto.innerText = "Texto alterado com JavaScript!";
+    
+    displayTexto.style.color = "#005eb8"; 
+    
+    console.log("LOG: O texto foi alterado com sucesso via DOM.");
 });
