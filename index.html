@@ -3,35 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Atividade 3 - Contador SENAI</title>
+    <title>Atividade - Lista de Tarefas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
-        body { font-family: 'Segoe UI', sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; background-color: #f0f2f5; }
-        .contador-container { background: white; padding: 40px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); text-align: center; }
-        
-        h1 { color: #333; font-size: 1.5rem; margin-bottom: 10px; }
-        #valor { font-size: 4rem; font-weight: bold; display: block; margin: 20px 0; color: #005eb8; }
-        
-        .botoes { display: flex; gap: 10px; justify-content: center; }
-        button { border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-weight: bold; transition: 0.3s; }
-        
-        .btn-incrementar { background-color: #28a745; color: white; }
-        .btn-decrementar { background-color: #dc3545; color: white; }
-        .btn-reset { background-color: #6c757d; color: white; }
-        
-        button:hover { opacity: 0.8; transform: scale(1.05); }
+        body { background-color: #f8f9fa; padding-top: 50px; }
+        .container { max-width: 500px; }
     </style>
 </head>
 <body>
 
-    <div class="contador-container">
-        <h1>Contador Digital</h1>
-        <span id="valor">0</span>
-
-        <div class="botoes">
-            <button id="btnMenos" class="btn-decrementar">- Diminuir</button>
-            <button id="btnReset" class="btn-reset">Resetar</button>
-            <button id="btnMais" class="btn-incrementar">+ Aumentar</button>
+    <div class="container bg-white p-4 rounded shadow-sm">
+        <h3 class="text-center mb-4">Minhas Tarefas</h3>
+        
+        <div class="input-group mb-2">
+            <input type="text" id="inputTarefa" class="form-control" placeholder="O que precisa ser feito?">
+            <button id="btnAdicionar" class="btn btn-primary">Adicionar</button>
         </div>
+
+        <div id="feedback" class="mb-3" style="min-height: 24px; font-size: 0.9rem;"></div>
+
+        <ul id="listaTarefas" class="list-group">
+            </ul>
     </div>
 
     <script src="index.js"></script>

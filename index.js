@@ -1,33 +1,34 @@
 
-let contador = 0;
+const btnAdicionar = document.querySelector('#btnAdicionar');
+const inputTarefa = document.querySelector('#inputTarefa');
+const listaUl = document.querySelector('#listaTarefas');
+const feedbackMensagem = document.querySelector('#feedback');
 
-const displayValor = document.getElementById('valor');
-const btnMais = document.getElementById('btnMais');
-const btnMenos = document.getElementById('btnMenos');
-const btnReset = document.getElementById('btnReset');
+btnAdicionar.addEventListener('click', () => {
+    
+    const tarefaTexto = inputTarefa.value.trim();
 
-const atualizarCor = () => {
-    if (contador > 0) displayValor.style.color = "#28a745";
-    else if (contador < 0) displayValor.style.color = "#dc3545";
-    else displayValor.style.color = "#005eb8";
-};
+    if (tarefaTexto === "") {
+        feedbackMensagem.innerHTML = '<span class="text-danger fw-bold">Erro: Tarefa vazia!</span>';
+        inputTarefa.classList.add('is-invalid'); 
+        return; 
+    }
 
+    const novaLi = document.createElement('li');
+    
+    novaLi.className = "list-group-item d-flex justify-content-between align-items-center animate__animated animate__fadeIn";
+    
+    novaLi.innerText = tarefaTexto;
 
-btnMais.addEventListener('click', () => {
-    contador++;
-    displayValor.innerText = contador;
-    atualizarCor();
-});
+    listaUl.appendChild(novaLi);
 
-btnMenos.addEventListener('click', () => {
-    contador--;
-    displayValor.innerText = contador;
-    atualizarCor();
-});
+    inputTarefa.value = "";
+    inputTarefa.classList.remove('is-invalid');
+    inputTarefa.focus();
 
-btnReset.addEventListener('click', () => {
-    contador = 0;
-    displayValor.innerText = contador;
-    atualizarCor();
-    console.log("Contador resetado.");
+    feedbackMensagem.innerHTML = `<span class="text-success fw-bold">Sucesso: "${tarefaTexto}" adicionada!</span>`;
+    
+    setTimeout(() => {
+        feedbackMensagem.innerHTML = "";
+    }, 3000);
 });
