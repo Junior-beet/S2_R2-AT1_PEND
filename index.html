@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atividade SENAI - Manipulação de DOM</title>
+    <style>
+        /* Um CSS básico de estudante de Dev kkk */
+        body { font-family: Arial, sans-serif; padding: 20px; background-color: #f4f4f4; }
+        .card { background: white; padding: 20px; border-radius: 8px; max-width: 400px; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+        input { padding: 8px; width: 70%; border: 1px solid #ccc; border-radius: 4px; }
+        button { padding: 8px 15px; cursor: pointer; background-color: #005eb8; color: white; border: none; border-radius: 4px; }
+        button:hover { background-color: #004a91; }
+        #mensagemExibida { margin-top: 15px; color: #333; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h3>Cadastro de Usuário</h3>
+        <input type="text" id="inputNome" placeholder="Digite seu nome...">
+        
+        <button id="btnEnviar">Exibir</button>
+
+        <p id="mensagemExibida"></p>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+</html>
